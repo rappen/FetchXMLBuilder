@@ -17,7 +17,7 @@ namespace FXBTests
 
             var converted = CSharpCodeGenerator.GetCSharpQueryExpression(qe, null, new FXBSettings());
 
-            var expected = @"// Define Condition Values
+            var expected = @"// Set Condition Values
 var query_modifiedon = ""2020-01-01"";
 
 // Instantiate QueryExpression query
@@ -26,7 +26,7 @@ var query = new QueryExpression(""contact"");
 // Add columns to query.ColumnSet
 query.ColumnSet.AddColumns(""fullname"", ""lastname"");
 
-// Define filter query.Criteria
+// Add conditions to query.Criteria
 query.Criteria.AddCondition(""modifiedon"", ConditionOperator.GreaterThan, query_modifiedon);
 ";
 
@@ -42,7 +42,7 @@ query.Criteria.AddCondition(""modifiedon"", ConditionOperator.GreaterThan, query
 
             var converted = CSharpCodeGenerator.GetCSharpQueryExpression(qe, null, new FXBSettings());
 
-            var expected = @"// Define Condition Values
+            var expected = @"// Set Condition Values
 var query_modifiedon = ""createdon"";
 
 // Instantiate QueryExpression query
@@ -51,7 +51,7 @@ var query = new QueryExpression(""contact"");
 // Add columns to query.ColumnSet
 query.ColumnSet.AddColumns(""fullname"", ""lastname"");
 
-// Define filter query.Criteria
+// Add conditions to query.Criteria
 query.Criteria.AddCondition(""modifiedon"", ConditionOperator.GreaterThan, true, query_modifiedon);
 ";
 
@@ -68,7 +68,7 @@ query.Criteria.AddCondition(""modifiedon"", ConditionOperator.GreaterThan, true,
 
             var converted = CSharpCodeGenerator.GetCSharpQueryExpression(qe, null, new FXBSettings());
 
-            var expected = @"// Define Condition Values
+            var expected = @"// Set Condition Values
 var query_modifiedon = ""2020-01-01"";
 var query_modifiedon1 = ""createdon"";
 
@@ -78,7 +78,7 @@ var query = new QueryExpression(""contact"");
 // Add columns to query.ColumnSet
 query.ColumnSet.AddColumns(""fullname"", ""lastname"");
 
-// Define filter query.Criteria
+// Add conditions to query.Criteria
 query.Criteria.AddCondition(""modifiedon"", ConditionOperator.GreaterThan, query_modifiedon);
 query.Criteria.AddCondition(""modifiedon"", ConditionOperator.GreaterThan, true, query_modifiedon1);
 ";

@@ -156,11 +156,22 @@
     <ProjectReference Include="..\FetchXmlBuilder\FetchXMLBuilder.csproj">
       <Project>{d746cbe7-7787-47fc-b773-f089a44df8c9}</Project>
       <Name>FetchXMLBuilder</Name>
+      <!-- In Debug the post-build event of FetchXMLBuilder moves its assemblies to the Plugins folder, so they are referenced from there below -->
+      <ReferenceOutputAssembly Condition="'$(Configuration)' == 'Debug'">false</ReferenceOutputAssembly>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <Reference Include="Rappen.XTB.FXB">
+      <HintPath>..\FetchXmlBuilder\bin\Debug\Plugins\Rappen.XTB.FXB.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <Import Project="..\MarkMpn.XmlSchemaAutocomplete\MarkMpn.XmlSchemaAutoComplete\MarkMpn.XmlSchemaAutoComplete.projitems" Label="Shared" />
   <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <FXBOutputPath>$(MSBuildProjectDirectory)\..\FetchXmlBuilder\bin\Debug\</FXBOutputPath>
+    <AssemblySearchPaths>$(AssemblySearchPaths);$(FXBOutputPath);$(FXBOutputPath)Plugins\Rappen.XTB.FXB</AssemblySearchPaths>
+  </PropertyGroup>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>

@@ -48,7 +48,7 @@ namespace Rappen.XTB.FetchXmlBuilder.Converters
         {
             globalVariables = new List<string>();
             entityaliases = new Dictionary<string, string>();
-            metas = entities;
+            metas = entities ?? new List<EntityMetadata>();
             qex = QEx;
             settings = fxbsettings.CodeGenerators;
             betweenchar = settings.QExStyle == QExStyleEnum.FluentQueryExpression ? "" : ",";
@@ -1305,11 +1305,8 @@ namespace Rappen.XTB.FetchXmlBuilder.Converters
             }
             token += "_" + cond.AttributeName;
 
-            var entitymeta = GetEntityMetadata(entity);
             var attributemeta = GetAttributeMetadata(entity, cond.AttributeName);
             var enumattr = attributemeta as EnumAttributeMetadata;
-            var lcgentity = entitymeta.GetEntityClass(settings.LCG_Settings);
-            var lcgoptionset = attributemeta.GetNameTechnical(settings.LCG_Settings) + "_OptionSet";
             var ebgentity = GetEntityName(entity);
             var ebgoptionset = enumattr != null ?
                 enumattr.OptionSet?.IsGlobal == true ?
@@ -1333,6 +1330,8 @@ namespace Rappen.XTB.FetchXmlBuilder.Converters
                     switch (settings.QExFlavor)
                     {
                         case QExFlavorEnum.LCGconstants:
+                            var lcgentity = GetEntityMetadata(entity).GetEntityClass(settings.LCG_Settings);
+                            var lcgoptionset = attributemeta.GetNameTechnical(settings.LCG_Settings) + "_OptionSet";
                             var lcgenumvalue = optionsetvalue.GetOptionSetValueName(settings.LCG_Settings);
                             valuestr = $"(int){lcgentity}.{lcgoptionset}.{lcgenumvalue}";
                             usetoken = false;
