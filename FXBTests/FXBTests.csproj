@@ -144,6 +144,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AutocompleteTests.cs" />
+    <Compile Include="CsvExporterTests.cs" />
     <Compile Include="QueryExpressionTests.cs" />
     <Compile Include="TestUrls.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

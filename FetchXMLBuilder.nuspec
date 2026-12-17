@@ -61,6 +61,8 @@ This version of FetchXML Builder needs to have XrmToolBox in version 1.2025.10.*
 		<file src="FetchXMLBuilder\bin\Release\Azure.AI.OpenAI.dll" target="lib\net472\Plugins\Rappen.XTB.FXB" />
 		<file src="FetchXMLBuilder\bin\Release\Azure.Core.dll" target="lib\net472\Plugins\Rappen.XTB.FXB" />
 		<file src="FetchXMLBuilder\bin\Release\CSharpToJsonSchema.dll" target="lib\net472\Plugins\Rappen.XTB.FXB" />
+		<file src="FetchXMLBuilder\bin\Release\CsvHelper.dll" target="lib\net472\Plugins\Rappen.XTB.FXB" />
+		<file src="FetchXMLBuilder\bin\Release\Microsoft.Bcl.HashCode.dll" target="lib\net472\Plugins\Rappen.XTB.FXB" />
 		<file src="FetchXMLBuilder\bin\Release\Microsoft.Extensions.AI.Abstractions.dll" target="lib\net472\Plugins\Rappen.XTB.FXB" />
 		<file src="FetchXMLBuilder\bin\Release\Microsoft.Extensions.AI.dll" target="lib\net472\Plugins\Rappen.XTB.FXB" />
 		<file src="FetchXMLBuilder\bin\Release\Microsoft.Extensions.AI.OpenAI.dll" target="lib\net472\Plugins\Rappen.XTB.FXB" />
