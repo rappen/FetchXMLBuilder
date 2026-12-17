@@ -7,9 +7,13 @@ using Rappen.XTB.FetchXmlBuilder.Extensions;
 using Rappen.XTB.FetchXmlBuilder.Views;
 using Rappen.XTB.Helpers;
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
+using XrmToolBox.Extensibility;
 
 namespace Rappen.XTB.FetchXmlBuilder.DockControls
 {
@@ -48,6 +52,7 @@ namespace Rappen.XTB.FetchXmlBuilder.DockControls
             SetQueryIfChangesDesign();
             txtPagingCookie.Text = queryinfo.Results.PagingCookie;
             mnuExcel.Visible = queryinfo.Results?.Entities?.Count > 0;
+            mnuCsv.Visible = queryinfo.Results?.Entities?.Count > 0;
 
             mnuAllPages.Enabled = queryinfo.Results?.Entities?.Count > 0;
             mnuRetrieveTime.Text = queryinfo.Elapsed.ToSmartString();
@@ -151,6 +156,7 @@ namespace Rappen.XTB.FetchXmlBuilder.DockControls
             crmGridView1.DefaultCellStyle.BackColor = changed ? System.Drawing.Color.LightGray : System.Drawing.Color.White;
             crmGridView1.DefaultCellStyle.ForeColor = changed ? System.Drawing.Color.Gray : System.Drawing.SystemColors.ControlText;
             mnuExcel.Enabled = !changed;
+            mnuCsv.Enabled = !changed;
             mnuRetrieveTime.Enabled = !changed;
             mnuPage.Enabled = !changed;
             mnuPageMinus.Enabled = !changed;
@@ -326,6 +332,14 @@ namespace Rappen.XTB.FetchXmlBuilder.DockControls
 
         private void OpenInExcel()
         {
+            if (Type.GetTypeFromProgID("Excel.Application") == null)
+            {
+                if (MessageBoxEx.Show(this, "Microsoft Excel is not installed.\n\nWould you like to save the result as a CSV file instead?", "Open in Excel", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    SaveAsCsv();
+                }
+                return;
+            }
             mnuExcel.Enabled = false;
             Cursor = Cursors.WaitCursor;
             var fetch = queryinfo.Query is FetchExpression fetchexpr ? fetchexpr.Query : queryinfo.Query.ToString();
@@ -334,6 +348,69 @@ namespace Rappen.XTB.FetchXmlBuilder.DockControls
                 mnuExcel.Enabled = true;
                 Cursor = Cursors.Default;
             }, 500);
+        }
+
+        private void SaveAsCsv()
+        {
+            string path;
+            using (var sfd = new SaveFileDialog
+            {
+                Title = "Save result as CSV",
+                Filter = "CSV file (*.csv)|*.csv",
+                FileName = $"{queryinfo.Results.EntityName}.csv"
+            })
+            {
+                if (sfd.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+                path = sfd.FileName;
+            }
+            form.LogUse("ExportToCsv");
+
+            // Read the grid here on the UI thread, only the file is written in the background
+            var columns = crmGridView1.Columns.Cast<DataGridViewColumn>()
+                .Where(c => c.Visible)
+                .OrderBy(c => c.DisplayIndex)
+                .ToList();
+            var headers = columns.Select(c => c.HeaderText).ToList();
+            var rows = crmGridView1.Rows.Cast<DataGridViewRow>()
+                .Where(r => r.Visible)
+                .Select(r => columns.Select(c => CsvExporter.FormatValue(r.Cells[c.Index].Value, c.DefaultCellStyle.Format)).ToList())
+                .ToList();
+            form.WorkAsync(new WorkAsyncInfo
+            {
+                Message = "Saving CSV file...",
+                Work = (w, a) => CsvExporter.WriteFile(path, headers, rows),
+                PostWorkCallBack = a =>
+                {
+                    if (a.Error != null)
+                    {
+                        form.ShowErrorDialog(a.Error, "Save as CSV");
+                    }
+                    else
+                    {
+                        OfferToOpenFile(path, rows.Count);
+                    }
+                }
+            });
+        }
+
+        private void OfferToOpenFile(string path, int rowcount)
+        {
+            if (MessageBoxEx.Show(this, $"Saved {rowcount} records to\n{path}\n\nWould you like to open the file?", "Save as CSV", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+            try
+            {
+                Process.Start(path);
+            }
+            catch (Win32Exception ex)
+            {
+                // Typically no program is associated with .csv files
+                form.ShowErrorDialog(ex, "Open CSV file");
+            }
         }
 
         #endregion Private Methods
@@ -569,6 +646,11 @@ namespace Rappen.XTB.FetchXmlBuilder.DockControls
         private void mnuExcel_Click(object sender, EventArgs e)
         {
             OpenInExcel();
+        }
+
+        private void mnuCsv_Click(object sender, EventArgs e)
+        {
+            SaveAsCsv();
         }
 
         private void crmGridView1_SelectionChanged(object sender, EventArgs e)

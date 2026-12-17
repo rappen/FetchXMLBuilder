@@ -72,6 +72,7 @@
             this.mnuRecordsNumbers = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuRetrieveTime = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuExcel = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuCsv = new System.Windows.Forms.ToolStripMenuItem();
             this.panel1 = new System.Windows.Forms.Panel();
             this.tt = new System.Windows.Forms.ToolTip(this.components);
             this.panQuickFilter = new System.Windows.Forms.Panel();
@@ -225,7 +226,8 @@
             this.mnuPageMinus,
             this.mnuRecordsNumbers,
             this.mnuRetrieveTime,
-            this.mnuExcel});
+            this.mnuExcel,
+            this.mnuCsv});
             this.mnuOptions.Location = new System.Drawing.Point(3, 12);
             this.mnuOptions.Name = "mnuOptions";
             this.mnuOptions.Padding = new System.Windows.Forms.Padding(4, 1, 0, 1);
@@ -487,6 +489,15 @@
             this.mnuExcel.Text = "Excel";
             this.mnuExcel.Click += new System.EventHandler(this.mnuExcel_Click);
             // 
+            // mnuCsv
+            // 
+            this.mnuCsv.Image = global::Cinteros.Xrm.FetchXmlBuilder.Properties.Resources.icon_savefile;
+            this.mnuCsv.Name = "mnuCsv";
+            this.mnuCsv.Size = new System.Drawing.Size(64, 28);
+            this.mnuCsv.Text = "CSV";
+            this.mnuCsv.ToolTipText = "Save the result as a CSV file, with the columns and rows shown in the grid.\r\nExcel is not needed.";
+            this.mnuCsv.Click += new System.EventHandler(this.mnuCsv_Click);
+            // 
             // panel1
             // 
             this.panel1.Controls.Add(this.groupBox1);
@@ -732,6 +743,7 @@
         private System.Windows.Forms.ToolStripMenuItem mnuShowElapsed;
         private System.Windows.Forms.ToolStripSeparator toolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem mnuExcel;
+        private System.Windows.Forms.ToolStripMenuItem mnuCsv;
         private System.Windows.Forms.ToolStripMenuItem mnuAllPages;
         private System.Windows.Forms.ToolStripSeparator toolStripMenuItem2;
         private System.Windows.Forms.Panel panSelectedDetails;
